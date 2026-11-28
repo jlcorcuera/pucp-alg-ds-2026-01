@@ -2,24 +2,41 @@
 
 using namespace std;
 
-int count_occurrences(int A[], int ini, int fin, int k) {
+void count_occurrences(int A[], int *occurrences, int ini, int fin) {
     if (ini < fin) {
         int med = ini + (fin - ini) / 2;
-        int result = 0;
-        result += count_occurrences(A, ini, med, k);
-        result += count_occurrences(A, med + 1, fin, k);
-        return result;
-    } else if (ini == fin && A[ini] == k) {
-        return 1;
+        count_occurrences(A, occurrences, ini, med);
+        count_occurrences(A, occurrences, med + 1, fin);
+    } else if (ini == fin) {
+        occurrences[A[ini]] = occurrences[A[ini]] + 1;
     }
-    return 0;
 }
 
 int main() {
-    int A[] = {38, 3, 43, 3, 9, 82, 10};
+    //{'A','F','B','F','F','C','C','F'}
+    /*
+     * Mapping:
+     * A: 1
+     * B: 2
+     * C: 3
+     * F: 5
+     *
+     * Output: Polo 5, cantidad 4
+     */
+    //int A[] = {38, 3, 43, 3, 9, 82, 10};
+
+    int A[] = {1, 5, 2, 5, 5, 3, 3, 5};
+    int occurrences[26] = {0};
     int N = sizeof(A) / sizeof(A[0]);
-    int k = 3;
-    int occurrences = count_occurrences(A, 0, N, k);
-    cout << occurrences << endl;
+    count_occurrences(A, occurrences, 0, N - 1);
+    int max_occurrences = 0;
+    int tshirt_code = 0;
+    for (int i = 0; i < 26; i++) {
+        if (max_occurrences < occurrences[i]) {
+            max_occurrences = occurrences[i];
+            tshirt_code = i;
+        }
+    }
+    cout << tshirt_code << " " << max_occurrences << endl;
     return 0;
 }
