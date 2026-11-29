@@ -260,27 +260,24 @@ bool escalarIncidente(ArbolBinarioBusqueda& abb,
 }
 
 int main() {
-    const Incidente datos[] = {
-        {105, 4, 8, 1030},
-        {102, 3, 20, 800},
-        {103, 5, 2, 845},
-        {101, 5, 2, 900},
-        {107, 4, 12, 940},
-        {109, 4, 12, 1115},
-        {110, 5, 6, 915},
-        {104, 2, 15, 730},
-        {108, 3, 20, 800},
-        {106, 4, 8, 950}
-    };
+    
     const int n = 10;
 
     ArbolBinarioBusqueda abb;
     inicializarABB(abb);
 
     // Parte 1: Construccion iterativa del ABB
-    for (int i = 0; i < n; i++) {
-        insertarIterativo(abb, datos[i]);
-    }
+    insertarIterativo(abb, {105, 4, 8, 1030});
+    insertarIterativo(abb, {102, 3, 20, 800});
+    insertarIterativo(abb, {103, 5, 2, 845});
+    insertarIterativo(abb, {101, 5, 2, 900});
+    insertarIterativo(abb, {107, 4, 12, 940});
+    insertarIterativo(abb, {109, 4, 12, 1115});
+    insertarIterativo(abb, {110, 5, 6, 915});
+    insertarIterativo(abb, {104, 2, 15, 730});
+    insertarIterativo(abb, {108, 3, 20, 800});
+    insertarIterativo(abb, {106, 4, 8, 950});
+
     cout << "=== Parte 1: ABB construido con " << n << " incidentes ===" << endl;
 
     // Parte 2: Impresion por orden de atencion en orden descendente
